@@ -1,40 +1,126 @@
-# Vertical.ai (Thinking Notebook)
+# 🧠 Vertical.ai Notebook  
+###Vertical.ai for Papers, Notes & Interactive Mind Maps
 
-## Overview
-This is a sophisticated AI Research Assistant capable of ingesting PDF research papers, parsing them into a Knowledge Graph and Vector Store, and answering questions with strict citations.
+Vertical.ai Notebook is a **document-centric AI research workspace** inspired by **Google Notebook-LM**.  
+It enables researchers to **search, import, and reason over academic papers** using **citation-grounded AI**, a **dynamic interactive mind map**, and a **clean notebook-style interface**.
 
-## Architecture
-- **Backend**: FastAPI
-- **Frontend**: React + Tailwind CSS
-- **Storage**: Neo4j (Graph), FAISS (Vector)
-- **AI**: OpenAI / Groq + SentenceTransformer
+> Built with a strong focus on **trust, explainability, and real research workflows** — not just a chatbot.
 
-## Setup
+---
 
-1. **Prerequisites**
-   - Python 3.9+
-   - Node.js 16+
-   - Docker (for Neo4j)
+## ✨ Key Highlights
 
-2. **Environment**
-   - Copy `.env.example` to `.env` and fill API keys.
-   - Run Neo4j: `docker-compose up -d` (or run local Neo4j desktop).
+- 📚 **Notebook-LM style workflow**
+- 🔍 **Free academic paper discovery (OpenAlex)**
+- 💬 **Citation-aware research chat (RAG)**
+- 🧠 **Dynamic, expandable mind maps**
+- 🧩 **Multiple structured views from the same source**
+- 🔐 **Secure API handling (no hard-coded secrets)**
 
-3. **Backend**
-   ```bash
-   pip install -r backend/requirements.txt
-   uvicorn backend.main:app --reload
-   ```
+---
 
-4. **Frontend**
-   ```bash
-   cd frontend
-   npm install
-   npm run dev
-   ```
+## 🚀 Core Features
 
-## Features
-- **PDF Ingestion**: Layout-aware parsing.
-- **RAG**: Semantic search using SciBERT/MiniLM.
-- **Knowledge Graph**: Structured nodes for cross-paper reasoning.
-- **Citations**: Answers linked to specific text chunks.
+### 🔍 Academic Source Search & Import
+- Topic-based academic search using **OpenAlex (100% free, no API key)**
+- Citation-based ranking (highly cited papers first)
+- Fast research previews (title, abstract, citation count)
+- One-click **selective import** into the notebook
+
+---
+
+### 💬 Citation-Aware Research Chat
+- Ask questions **only on imported sources**
+- Retrieval-Augmented Generation (FAISS + embeddings)
+- Answers include **explicit citations**
+- Persistent notebook-style conversation (not a chatbot reset)
+
+---
+
+### 🧠 Dynamic Interactive Mind Map
+- Notebook-LM–style **full-screen modal**
+- Workflow-style **rectangular nodes**
+- Lazy loading (expand nodes on click)
+- Click any node → **detailed explanation appears in chat**
+- Zoom, pan, focus & breadcrumb navigation
+
+---
+
+### 🧩 Source Guide Cards
+Multiple representations over the **same knowledge base**:
+- 🧠 Mind Map  
+- 📇 Flashcards  
+- 📽️ Slide Deck outline  
+- 📊 Data Tables  
+
+> One source of truth → many cognitive views.
+
+---
+
+## 🏗️ System Architecture
+
+Frontend (React + Vite)
+↓
+Backend (FastAPI)
+↓
+Search Layer (OpenAlex + Tavily)
+↓
+Ingestion Pipeline (PDF → Chunks → Embeddings)
+↓
+Vector Store (FAISS)
+↓
+LLM Reasoning (Groq)
+↓
+Knowledge Graph (Neo4j)
+
+
+---
+
+## 🧪 Tech Stack
+
+### Frontend
+- React + Vite
+- Notebook-style 3-panel layout  
+  *(Sources | Chat | Source Guide)*
+
+### Backend
+- FastAPI
+- Modular REST APIs
+
+### AI / ML
+- **Groq LLM** — reasoning & summarization
+- HuggingFace embeddings *(SciBERT / E5 – local)*
+- FAISS — vector similarity search
+
+### Search & Discovery
+- **OpenAlex** — academic papers (free)
+- Tavily — optional web search
+
+### Knowledge Representation
+- Neo4j (local knowledge graph)
+
+---
+
+## 🔐 Security & API Management
+
+- ❌ No API keys hard-coded in source code
+- ✅ Environment-based configuration
+- ✅ `.env` file ignored via `.gitignore`
+
+### Environment Variables
+```env
+GROQ_API_KEY=your_groq_api_key
+TAVILY_API_KEY=your_tavily_api_key
+
+
+Installation & Setup
+1️⃣ Clone the Repository
+git clone https://github.com/yourusername/ResearchAI-Notebook.git
+cd ResearchAI-Notebook
+
+2️⃣ Backend Setup
+cd backend
+python -m venv venv
+source venv/bin/activate  # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+uvicorn main:app --reload
