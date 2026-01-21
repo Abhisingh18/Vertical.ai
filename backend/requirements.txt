@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-multipart
+pymupdf
+sentence-transformers
+faiss-cpu
+neo4j
+openai
+langchain
+langchain-community
+tiktoken
+python-dotenv
+numpy
+pydantic
