@@ -16,6 +16,8 @@ from .app.models import (
     QueryRequest, QueryResponse, IngestResponse, GenerateRequest, ExpandNodeRequest,
     CreateNotebookRequest, Notebook, ChatMessage
 )
+from .app.routers import audio, slides, quiz, flashcards, infographics, tables, reports
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 from typing import List, Optional
 
@@ -53,6 +55,15 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+app.include_router(audio.router)
+app.include_router(slides.router)
+app.include_router(quiz.router)
+app.include_router(flashcards.router)
+app.include_router(infographics.router)
+app.include_router(tables.router)
+app.include_router(reports.router)
 
 # --- Notebook Management ---
 
@@ -171,7 +182,7 @@ async def ingest_pdf(
     vector_store.add_chunks(chunks, metadatas)
     
     # 4. Graph Store
-    graph_store.add_paper(data["paper_id"], data["title"], chunks)
+    graph_store.add_paper(notebook_id, data["paper_id"], data["title"], chunks)
     
     return IngestResponse(
         paper_id=data["paper_id"],
@@ -188,10 +199,10 @@ async def query_system(request: QueryRequest):
     db.add_message(request.notebook_id, "user", request.query)
 
     # 1. Retrieval
-    results = vector_store.search(request.query, k=request.k)
+    results = vector_store.search(request.query, k=request.k, notebook_id=request.notebook_id)
     context_chunks = [{"text": r[0], "doc_id": r[1].get("paper_id", "unknown")} for r in results]
     
-    # 2. Reasoning (Groq)
+    # 2. Reasoning (Hugging Face)
     # Pass notebook context if needed, for now using vector results
     answer = rag_service.generate_answer(request.query, context_chunks)
     
@@ -218,7 +229,7 @@ async def query_system(request: QueryRequest):
 @app.post("/generate", response_model=QueryResponse)
 async def generate_content_endpoint(request: GenerateRequest):
     # Similar persistence can be added if we want to save "generated" actions in chat
-    context_chunks = vector_store.search("summary main points conclusion", k=10)
+    context_chunks = vector_store.search("summary main points conclusion", k=10, notebook_id=request.notebook_id)
     
     if request.type == 'mind_map':
         answer = reasoning_engine.generate_mind_map_root(context_chunks)
@@ -247,7 +258,7 @@ async def expand_node_endpoint(request: ExpandNodeRequest):
     # Reverting to LLM generation for visual effect if graph is empty, 
     # but strictly we should use graph_store.
     
-    context_chunks = vector_store.search(f"{request.node_label} details", k=5)
+    context_chunks = vector_store.search(f"{request.node_label} details", k=5, notebook_id=request.notebook_id)
     # Using the original simple reasoning engine for quick string generation for now
     # ideally rag_service should handle structure generation too
     answer = reasoning_engine.generate_mind_map_children(request.node_label, [r[0] for r in context_chunks])

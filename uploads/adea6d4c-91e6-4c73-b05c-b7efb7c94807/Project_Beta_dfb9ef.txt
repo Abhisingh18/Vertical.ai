@@ -1,0 +1,6 @@
+Title: Project_Beta_dfb9ef
+Source: OpenAlex
+Link: http://example.com
+
+Abstract/Summary:
+(Content fetched from API would go here, or we scrape the URL if possible)

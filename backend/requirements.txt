@@ -12,3 +12,6 @@ tiktoken
 python-dotenv
 numpy
 pydantic
+huggingface_hub
+huggingface_hub
+requests

@@ -53,15 +53,16 @@ class GraphService:
         finally:
             conn.close()
 
-    def add_paper(self, paper_id: str, title: str, chunks: list):
+    def add_paper(self, notebook_id: str, paper_id: str, title: str, chunks: list):
         """
         Add a paper node to the graph.
         """
-        # For now, just a placeholder or minimal node creation
-        # We don't have notebook_id easily here in the signature called by main.py
-        # Check main.py usage: graph_store.add_paper(data["paper_id"], data["title"], chunks)
-        # It misses notebook_id. We might need to update main.py call or store it generically.
-        # But GraphService DB schema requires notebook_id.
+        # Create Paper Node
+        self.add_node(notebook_id, paper_id, title, type="Paper", data={"title": title})
+        
+        # Optionally create simple nodes from chunks or keywords?
+        # For MVP just the paper node is enough to start.
+        # Ideally we'd run an LLM extraction here, but that might block response.
         pass
 
 

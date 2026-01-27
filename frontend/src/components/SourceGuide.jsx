@@ -32,6 +32,7 @@ const SourceGuide = ({ onGenerate, activeCitation, onCloseCitation, notebookId }
             onGenerate(toolId, result.answer);
         } catch (error) {
             console.error(error);
+            alert("Failed to generate content: " + (error.response?.data?.detail || error.message));
         } finally {
             setGenerating(null);
         }
@@ -75,7 +76,7 @@ const SourceGuide = ({ onGenerate, activeCitation, onCloseCitation, notebookId }
             </div>
 
             <div className="flex-1 overflow-y-auto p-4">
-                <div className="grid grid-cols-1 gap-3">
+                <div className="grid grid-cols-2 gap-3">
                     {TOOLS.map((tool) => {
                         const Icon = tool.icon;
                         const isProcessing = generating === tool.id;
@@ -84,14 +85,14 @@ const SourceGuide = ({ onGenerate, activeCitation, onCloseCitation, notebookId }
                                 key={tool.id}
                                 onClick={() => handleToolClick(tool.id)}
                                 disabled={!!generating}
-                                className={`flex items-center gap-4 p-4 rounded-xl border border-slate-100 hover:border-slate-300 hover:shadow-md transition-all text-left bg-white group disabled:opacity-50 ${isProcessing ? 'bg-slate-50' : ''}`}
+                                className={`flex flex-col items-center justify-center gap-3 p-4 rounded-xl border border-slate-100 hover:border-slate-300 hover:shadow-md transition-all text-center bg-white group disabled:opacity-50 h-32 ${isProcessing ? 'bg-slate-50' : ''}`}
                             >
-                                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${tool.bg} ${tool.color} group-hover:scale-110 transition-transform`}>
-                                    {isProcessing ? <Loader2 size={20} className="animate-spin" /> : <Icon size={20} />}
+                                <div className={`w-12 h-12 rounded-full flex items-center justify-center ${tool.bg} ${tool.color} group-hover:scale-110 transition-transform`}>
+                                    {isProcessing ? <Loader2 size={24} className="animate-spin" /> : <Icon size={24} />}
                                 </div>
                                 <div>
-                                    <h3 className="font-semibold text-slate-700">{tool.label}</h3>
-                                    {isProcessing && <p className="text-xs text-slate-400 mt-0.5">Generating...</p>}
+                                    <h3 className="font-semibold text-slate-700 text-sm">{tool.label}</h3>
+                                    {isProcessing && <p className="text-[10px] text-slate-400 mt-0.5">Generating...</p>}
                                 </div>
                             </button>
                         );

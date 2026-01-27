@@ -1,5 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import ReactMarkdown from 'react-markdown';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
 import { Send, Bot, User, Sparkles } from 'lucide-react';
 import { querySystem } from '../api';
 import { motion } from 'framer-motion';
@@ -58,7 +60,12 @@ const Notebook = ({ messages, setMessages, onCitationClick, notebookId }) => { /
                             ) : (
                                 <div className="bg-white">
                                     <div className="prose prose-slate max-w-none prose-headings:font-bold prose-h1:text-2xl prose-h2:text-xl prose-p:text-slate-700 prose-li:text-slate-700">
-                                        <ReactMarkdown>{msg.content}</ReactMarkdown>
+                                        <ReactMarkdown
+                                            remarkPlugins={[remarkMath]}
+                                            rehypePlugins={[rehypeKatex]}
+                                        >
+                                            {msg.content}
+                                        </ReactMarkdown>
                                     </div>
 
                                     {/* Citation Chips */}

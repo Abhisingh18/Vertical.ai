@@ -1,20 +1,55 @@
-import os
-from groq import Groq
-# Assuming we can grab DB content. For MVP, we will simulate retrieval from db.py
-# In a real impl, we'd use LangChain or similar.
 
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+from ..config import config
+from ..config import config
+import requests
+import json
+import time
 
-client = Groq(api_key=GROQ_API_KEY)
+def get_gemini_response(prompt, model_name=None):
+    api_key = config.OPENROUTER_API_KEY
+    if not api_key:
+        return "Internal Error: OpenRouter API Key missing."
+        
+    # Use config model or safe default
+    model_id = model_name or config.LLM_MODEL or "openai/gpt-oss-20b"
+    
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+        "HTTP-Referer": "http://localhost:3000",   # required
+        "X-Title": "Vertical AI Research Assistant" # required
+    }
+    
+    data = {
+        "model": model_id,
+        "messages": [
+            {"role": "user", "content": prompt}
+        ],
+        "temperature": 0.7
+    }
+    
+    try:
+        response = requests.post(
+            "https://openrouter.ai/api/v1/chat/completions",
+            headers=headers,
+            json=data,
+            timeout=30
+        )
+        response.raise_for_status()
+        result = response.json()
+        return result["choices"][0]["message"]["content"].strip()
+    except Exception as e:
+        print(f"OpenRouter Generation Error: {e}")
+        return f"I encountered an error generating the response: {str(e)}"
 
 def generate_answer(query, context_chunks, citations=[]):
     """
-    Generate an answer using Groq with provided context.
+    Generate an answer using OpenRouter with provided context.
     """
     # Prepare context string
-    context_str = "\n\n".join([f"doc_id: {c['doc_id']}\ntext: {c['text']}" for c in context_chunks])
+    context_str = "\n\n".join([f"doc_id: {c.get('doc_id')}\ntext: {c.get('text')}" for c in context_chunks])
     
-    system_prompt = """
+    system_instruction = """
     You are a precise research assistant. Answer the user's question based ONLY on the provided context.
     If the answer is not in the context, say "I cannot find this information in the provided sources."
     Always cite your sources using [doc_id] notation.
@@ -22,6 +57,8 @@ def generate_answer(query, context_chunks, citations=[]):
     """
     
     user_prompt = f"""
+    {system_instruction}
+    
     Context:
     {context_str}
     
@@ -30,19 +67,4 @@ def generate_answer(query, context_chunks, citations=[]):
     Answer:
     """
     
-    try:
-        completion = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
-            temperature=0.3,
-            max_tokens=1000,
-            stream=False,
-            stop=None,
-        )
-        return completion.choices[0].message.content
-    except Exception as e:
-        print(f"Groq generation error: {e}")
-        return "I encountered an error generating the response."
+    return get_gemini_response(user_prompt)

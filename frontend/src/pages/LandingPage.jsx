@@ -1,16 +1,31 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, BookOpen, Brain, Share2, Shield, Layers } from 'lucide-react';
+import { ArrowRight, BookOpen, Brain, Share2, Shield, Layers, PlayCircle, Star } from 'lucide-react';
+import HeroAnimation from '../components/HeroAnimation';
+import LoginModal from '../components/LoginModal';
 
 const LandingPage = () => {
     const navigate = useNavigate();
+    const [isLoginOpen, setIsLoginOpen] = useState(false);
 
     const handleGetStarted = () => {
+        setIsLoginOpen(true);
+    };
+
+    const handleLoginSuccess = () => {
+        setIsLoginOpen(false);
         navigate('/dashboard');
     };
 
     return (
         <div className="min-h-screen bg-white text-slate-900 font-sans selection:bg-blue-100">
+            {/* Login Modal */}
+            <LoginModal
+                isOpen={isLoginOpen}
+                onClose={() => setIsLoginOpen(false)}
+                onLoginSuccess={handleLoginSuccess}
+            />
+
             {/* 2. TOP NAVIGATION BAR */}
             <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-md border-b border-slate-100 z-50">
                 <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
@@ -42,65 +57,43 @@ const LandingPage = () => {
 
             <main className="pt-24 pb-20">
                 {/* 3. HERO SECTION */}
-                <section className="max-w-5xl mx-auto px-6 text-center py-20 md:py-32">
-                    <h1 className="text-4xl md:text-6xl font-bold tracking-tight text-slate-900 mb-6 leading-[1.1]">
-                        An AI Notebook That Thinks <br className="hidden md:block" /> With Your Research Papers
+                <section className="max-w-7xl mx-auto px-6 text-center py-20 md:py-28 relative">
+                    {/* Background Decorative Blobs */}
+                    <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-100/50 rounded-full blur-3xl -z-10 animate-pulse"></div>
+                    <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-100/50 rounded-full blur-3xl -z-10 animate-pulse delay-700"></div>
+
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-600 text-xs font-bold mb-8 uppercase tracking-wide">
+                        <Star size={12} fill="currentColor" />
+                        New: Interactive Mind Maps
+                    </div>
+
+                    <h1 className="text-4xl md:text-7xl font-bold tracking-tight text-slate-900 mb-8 leading-[1.1]">
+                        Research That <br className="hidden md:block" />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Thinks With You</span>
                     </h1>
+
                     <p className="text-lg md:text-xl text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
-                        Upload papers, ask questions, explore mind maps, and build knowledge — all inside a persistent research notebook.
+                        Upload papers, visualize connections, and get instant answers grounded in your specific sources. The new standard for academic AI.
                     </p>
 
                     <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
                         <button
                             onClick={handleGetStarted}
-                            className="px-8 py-3.5 bg-blue-600 text-white text-base font-semibold rounded-full hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200 hover:-translate-y-0.5 flex items-center gap-2"
+                            className="px-8 py-4 bg-blue-600 text-white text-base font-semibold rounded-full hover:bg-blue-700 transition-all shadow-xl hover:shadow-blue-200 hover:-translate-y-0.5 flex items-center gap-2"
                         >
-                            Get Started <ArrowRight size={18} />
+                            Start Researching <ArrowRight size={18} />
                         </button>
-                        <button className="px-8 py-3.5 bg-white text-slate-700 border border-slate-200 text-base font-semibold rounded-full hover:bg-slate-50 transition-all hover:border-slate-300">
-                            See how it works
+                        <button
+                            onClick={() => document.getElementById('how-it-works').scrollIntoView({ behavior: 'smooth' })}
+                            className="px-8 py-4 bg-white text-slate-700 border border-slate-200 text-base font-semibold rounded-full hover:bg-slate-50 transition-all hover:border-slate-300 flex items-center gap-2"
+                        >
+                            <PlayCircle size={18} /> Watch Demo
                         </button>
                     </div>
 
-                    {/* Visual Mockup */}
-                    <div className="relative rounded-2xl border border-slate-200 bg-slate-50/50 p-4 shadow-xl shadow-slate-200/50 max-w-4xl mx-auto overflow-hidden">
-                        <div className="aspect-[16/9] bg-white rounded-xl border border-slate-200 flex overflow-hidden">
-                            {/* Mock UI: Sidebar */}
-                            <div className="w-1/4 border-r border-slate-100 bg-slate-50 p-4 space-y-3 hidden sm:block">
-                                <div className="h-4 w-24 bg-slate-200 rounded animate-pulse"></div>
-                                <div className="h-8 w-full bg-white border border-slate-200 rounded-lg shadow-sm"></div>
-                                <div className="space-y-2 mt-4">
-                                    <div className="h-10 w-full bg-white border border-slate-200 rounded-lg"></div>
-                                    <div className="h-10 w-full bg-white border border-slate-200 rounded-lg"></div>
-                                </div>
-                            </div>
-                            {/* Mock UI: Chat */}
-                            <div className="flex-1 p-6 space-y-6">
-                                <div className="flex gap-4">
-                                    <div className="w-10 h-10 rounded-full bg-blue-100 shrink-0"></div>
-                                    <div className="flex-1 space-y-2">
-                                        <div className="h-4 w-3/4 bg-slate-100 rounded"></div>
-                                        <div className="h-4 w-1/2 bg-slate-100 rounded"></div>
-                                    </div>
-                                </div>
-                                <div className="flex gap-4 flex-row-reverse">
-                                    <div className="w-10 h-10 rounded-full bg-slate-200 shrink-0"></div>
-                                    <div className="p-3 bg-slate-100 rounded-2xl rounded-tr-none text-xs text-slate-400">
-                                        Explain the methodology...
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        {/* Mind Map overlay hint */}
-                        <div className="absolute bottom-8 right-8 bg-white p-4 rounded-xl shadow-lg border border-slate-200 hidden md:flex items-center gap-3">
-                            <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center text-green-600">
-                                <Brain size={20} />
-                            </div>
-                            <div>
-                                <div className="text-xs font-bold text-slate-800">Mind Map Generated</div>
-                                <div className="text-[10px] text-slate-500">Visualizing concepts...</div>
-                            </div>
-                        </div>
+                    {/* ANIMATED HERO COMPONENT */}
+                    <div className="relative mx-auto max-w-5xl">
+                        <HeroAnimation />
                     </div>
                 </section>
 
@@ -129,8 +122,8 @@ const LandingPage = () => {
                                     desc: "Mind maps, tables, and explanations help you see connections — not just summaries."
                                 }
                             ].map((item, i) => (
-                                <div key={i} className="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                                    <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6">
+                                <div key={i} className="bg-white p-8 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow group">
+                                    <div className="w-12 h-12 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                                         <item.icon size={24} />
                                     </div>
                                     <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
@@ -142,7 +135,7 @@ const LandingPage = () => {
                 </section>
 
                 {/* 5. HOW IT WORKS */}
-                <section id="how-it-works" className="py-24 max-w-5xl mx-auto px-6">
+                <section id="how-it-works" className="py-24 max-w-5xl mx-auto px-6 scroll-mt-20">
                     <div className="text-center mb-16">
                         <h2 className="text-3xl font-bold text-slate-900">From Paper to Understanding</h2>
                     </div>
@@ -158,8 +151,8 @@ const LandingPage = () => {
                                 { step: "03", title: "Explore mind maps and source guides", desc: "Visualize the connections between concepts with one click." },
                                 { step: "04", title: "Save, share, and continue later", desc: "Your notebooks are persistent. Come back anytime to continue thinking." }
                             ].map((s, i) => (
-                                <div key={i} className="flex gap-8 items-start relative">
-                                    <div className="w-14 h-14 bg-white border-2 border-slate-100 rounded-full flex items-center justify-center shrink-0 z-10 text-slate-900 font-bold shadow-sm">
+                                <div key={i} className="flex gap-8 items-start relative group">
+                                    <div className="w-14 h-14 bg-white border-2 border-slate-100 rounded-full flex items-center justify-center shrink-0 z-10 text-slate-900 font-bold shadow-sm group-hover:border-blue-500 group-hover:text-blue-600 transition-colors">
                                         {s.step}
                                     </div>
                                     <div className="pt-2">
@@ -173,8 +166,10 @@ const LandingPage = () => {
                 </section>
 
                 {/* 6. CORE FEATURES */}
-                <section id="features" className="py-24 bg-slate-900 text-white">
-                    <div className="max-w-7xl mx-auto px-6">
+                <section id="features" className="py-24 bg-slate-900 text-white relative overflow-hidden">
+                    <div className="absolute top-0 right-0 w-1/3 h-full bg-blue-500/10 blur-3xl"></div>
+
+                    <div className="max-w-7xl mx-auto px-6 relative z-10">
                         <div className="text-center mb-16">
                             <h2 className="text-3xl font-bold text-white">Everything You Need to Work With Research</h2>
                         </div>
@@ -189,8 +184,8 @@ const LandingPage = () => {
                                 "Multi-document synthesis",
                                 "Clean, distraction-free UI"
                             ].map((f, i) => (
-                                <div key={i} className="flex items-center gap-3 p-4 rounded-lg bg-white/5 border border-white/10">
-                                    <div className="w-2 h-2 rounded-full bg-blue-400"></div>
+                                <div key={i} className="flex items-center gap-3 p-4 rounded-lg bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-default">
+                                    <div className="w-2 h-2 rounded-full bg-blue-400 shadow-[0_0_10px_rgba(96,165,250,0.5)]"></div>
                                     <span className="text-sm font-medium text-slate-200">{f}</span>
                                 </div>
                             ))}
@@ -200,7 +195,7 @@ const LandingPage = () => {
 
                 {/* 7. TRUST & ETHICS */}
                 <section id="ethics" className="py-24 max-w-4xl mx-auto px-6 text-center">
-                    <div className="inline-flex items-center justify-center p-3 bg-green-50 text-green-700 rounded-full mb-8">
+                    <div className="inline-flex items-center justify-center p-3 bg-green-50 text-green-700 rounded-full mb-8 animate-bounce duration-[3000ms]">
                         <Shield size={24} />
                     </div>
                     <h2 className="text-3xl font-bold text-slate-900 mb-6">Grounded. Transparent. Research-First.</h2>
@@ -209,7 +204,7 @@ const LandingPage = () => {
                     </p>
                     <div className="flex flex-wrap justify-center gap-4">
                         {["Answers based only on your docs", "Clear citations for every response", "No hallucinated sources", "Designed for academic use"].map((t, i) => (
-                            <span key={i} className="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-medium rounded-full">
+                            <span key={i} className="px-4 py-2 bg-slate-100 text-slate-700 text-sm font-medium rounded-full cursor-default hover:bg-slate-200 transition-colors">
                                 {t}
                             </span>
                         ))}
