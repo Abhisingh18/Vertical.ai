@@ -1,5 +1,5 @@
 # 🧠 Vertical.ai Notebook  
-###Vertical.ai for Papers, Notes & Interactive Mind Maps
+###Vertical.ai for Papers, Notes & Interactive Mind Map
 
 Vertical.ai Notebook is a **document-centric AI research workspace** inspire by **Google Notebook-LM**.  
 It enables researchers to **search, import, and reason over academic papers** using **citation-grounded AI**, a **dynamic interactive mind map**, and a **clean notebook-style interface**.
